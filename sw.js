@@ -1,4 +1,5 @@
 /* FlySafe — service worker.
+   v15: restricted airspace refresh, SI 2026/1362 prohibited places (198 sites, in force 24 Dec 2026) + UK AIP ENR 5.1 AIRAC 2026-12-24.
    v14: GB→UK rules mapping fix (GPS rules panel in the UK) + OurAirports fineprint correction.
    v13: airfield bullet fix (5 km threshold wording) + restore of 1 Nov restyle/Places comment reverted by stale local push.
    v12: Places comment correction (sensitive-places layer is live, not dormant).
@@ -6,7 +7,7 @@
    v5: cache-first app shell (same-origin) incl. embedded airfield data;
    network-first for the reverse-geocode API, with a graceful offline
    fallback the app already handles as "degraded". */
-const CACHE = 'flysafe-v14';
+const CACHE = 'flysafe-v15';
 const ASSETS = [
   './',
   './index.html',
