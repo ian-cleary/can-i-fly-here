@@ -278,7 +278,7 @@ function nearestAirfield(){
 }
 
 /* ---- Restricted airspace (UK): MoD prohibited places, nuclear installations, UK AIP ENR 5.1 ----
-   Data: restricted.json (built from SI 2026/64, SI 2016/1003 via UK AIP ENR 5.1).
+   Data: restricted.json (built from SI 2026/1362, SI 2016/1003 via UK AIP ENR 5.1 AIRAC 2026-12-24).
    Circles are expanded to polygons at load so there is a single geometry code path. */
 let RESTRICTED=null,RESTRICTED_UPDATED="",RESTRICTED_FAILED=false;
 async function loadRestricted(){
@@ -503,7 +503,7 @@ async function runVerdict(){
         if(hit.k==="in-prohibited")no("Inside the "+a.label+" — "+a.name+". No drone flight below "+fmtAlt(a.alt_ft)+" AMSL here without permission ("+a.basis+")."+note);
         else if(hit.k==="in-restricted")warn("Inside the "+a.label+" — "+a.name+". This is a restricted/danger area and may be active (e.g. live firing). Check the official map and NOTAMs before flying ("+a.basis+")."+note);
         else warn(fmtDist(hit.d)+" from the "+a.label+" — "+a.name+". You are close to a prohibited place; do not fly closer without permission ("+a.basis+")."+note);
-      }else ok("No prohibited or restricted airspace at this location in the built-in database (UK AIP ENR 5.1, MoD prohibited places, nuclear sites).");
+      }else ok("No prohibited or restricted airspace at this location in the built-in database (UK AIP ENR 5.1, prohibited places, nuclear sites).");
     }
   }
   /* Ground surroundings (Google Places) — one lookup per verdict, never a clearance. */
